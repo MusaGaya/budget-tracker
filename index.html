@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jinkus — Budget Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <h1 class="logo">Jinkus</h1>
+      <span class="month" id="currentMonth"></span>
+    </header>
+
+    <!-- BALANCE CARD -->
+    <div class="balance-card" id="balanceCard">
+      <p class="balance-label">Total Balance</p>
+      <h2 class="balance-amount" id="balanceAmount">₦0.00</h2>
+      <div class="balance-row">
+        <div class="balance-stat income">
+          <span class="stat-label">↑ Income</span>
+          <span class="stat-value" id="totalIncome">₦0.00</span>
+        </div>
+        <div class="divider"></div>
+        <div class="balance-stat expense">
+          <span class="stat-label">↓ Expenses</span>
+          <span class="stat-value" id="totalExpense">₦0.00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADD TRANSACTION -->
+    <div class="form-card">
+      <h3 class="form-title">New Transaction</h3>
+
+      <div class="type-toggle">
+        <button class="type-btn active" data-type="income">Income</button>
+        <button class="type-btn" data-type="expense">Expense</button>
+      </div>
+
+      <div class="form-fields">
+        <input
+          type="text"
+          id="descInput"
+          class="field"
+          placeholder="Description (e.g. Freelance payment)"
+          maxlength="50"
+        />
+        <input
+          type="number"
+          id="amountInput"
+          class="field"
+          placeholder="Amount (₦)"
+          min="0"
+        />
+      </div>
+
+      <button class="submit-btn" id="submitBtn">Add Transaction</button>
+    </div>
+
+    <!-- TRANSACTION HISTORY -->
+    <div class="history-card">
+      <div class="history-header">
+        <h3 class="form-title">History</h3>
+        <button class="clear-all-btn" id="clearAllBtn">Clear all</button>
+      </div>
+
+      <ul class="transaction-list" id="transactionList"></ul>
+
+      <div class="empty-state" id="emptyState">
+        <p>No transactions yet.<br/>Add one above to get started.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
